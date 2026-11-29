@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Two cube dismantling conjectures of Barát and Wanless are false"
+  description: >-
+    In the cube dismantling process of Barát and Wanless (arXiv:2603.23913), a move removes a unit
+    cube with exactly three face-neighbours, and a solution is a reachable set of pairwise
+    non-adjacent cubes of the extremal size (ab+bc+ca)/3 in the cuboid C(a,b,c). The paper
+    states two conjectures: s₃(n) ≥ n² + 6n − 4 for all n, where s₃(n) is the least total size of
+    the three orthogonal projections of a solution in [n]³ (posed by Barát, Korondi and Varga in
+    2011), and that C(3,3,k) has a solution if and only if k is odd or k = 4. Both are false. We
+    give explicit solutions in [3]³ of projection area 20 < 23 and in [4]³ of area 34 < 36, and
+    explicit solutions of C(3,3,6), C(3,3,8) and C(3,3,10). Each solution is certified in Lean by
+    replaying an explicit dismantling from the full cuboid.
+  authors:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B30", "05C69", "60K35"]
+
+sources:
+  - title: "A cube dismantling problem related to bootstrap percolation"
+    authors:
+      - "János Barát"
+      - "Ian M. Wanless"
+    id: "arXiv:2603.23913"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2603.23913"
+    relationship: "formalizes"
+    note: >-
+      Source of the definitions (dismantling, move, solution, projection area s₃(n), cuboids
+      C(k,l,m)) and of both conjectures: s₃(n) ≥ n² + 6n − 4 (attributed there to Barát, Korondi
+      and Varga, 2011) and "there is a solution for C(3,3,k) if and only if k is odd or k = 4".
+      The Lean statements and definitions are our own, written from the paper's text for d = 3.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete: the negations of the projection-area conjecture and of the C(3,3,k) clause of the
+    cuboid conjecture are proved, together with the explicit witnesses, with no sorry and only
+    the standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent working in a local shell with Lean 4, Lake, Mathlib, C++ and Python. Parallel
+        sub-agents screened conjectures extracted from recent arXiv papers; the witnesses were found
+        by exhaustive enumeration ([3]³) and randomized dismantling (other boxes), re-checked with
+        the paper's greedy build-up criterion, and certified in Lean by replaying the dismantling
+        with decide +kernel.
+      cost:
+        wall_time: "about two hours"
+        spend_usd: "subscription-based"
+        hardware: "local machine (8 cores, 64 GB RAM)"
+      prompting_notes: >-
+        The human asked the agent to mine downloaded arXiv papers for conjectures that could be
+        settled by computer search and certified in Lean.
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean code was written by the AI agent under the direction of the responsible maintainer.
+    Correctness rests on the Lean kernel and Comparator; no human has reviewed the proof line by
+    line.
+
+fidelity:
+  divergences: >-
+    The definitions are specialised to dimension d = 3. The extremal size (ab+bc+ca)/3 of a
+    solution is stated without division as 3·|B| = ab + bc + ca (for the cube [n]³ this is
+    |B| = n²). The conjecture on s₃(n), the minimum over solutions, is stated equivalently as a
+    lower bound for the projection area of every solution. Only the third clause of the cuboid
+    conjecture (about C(3,3,k)) is refuted; its negation is proved on its own, which is stronger
+    than refuting the conjunction of all three clauses.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The definitions were checked against the paper's text. As a consistency check, an independent
+    exhaustive enumeration of [3]³ finds exactly 116 solutions, of which 12 are perfect, matching
+    the paper's Table 1; their projection areas are 20 (24 solutions), 21 (32), 23 (24), 25 (24)
+    and 27 (12), so s₃(3) = 20. No independent human mathematical review has been performed.
+
+alignment:
+  namespace: "CubeDismantling"
+  statements:
+    - source: "arXiv:2603.23913, §5, conjecture s₃(n) ≥ n² + 6n − 4 (false)"
+      lean: "CubeDismantling.s3_conjecture_false"
+      module: "Challenge"
+      status: "proved"
+      note: "Negation of the conjecture; the witness has n = 3 and projection area 20."
+    - source: "s₃(3) ≤ 20"
+      lean: "CubeDismantling.s3_three_le_twenty"
+      module: "Challenge"
+      status: "proved"
+      note: "An explicit solution in [3]³ of projection area 20."
+    - source: "The bound also fails for n = 4"
+      lean: "CubeDismantling.s3_four_counterexample"
+      module: "Challenge"
+      status: "proved"
+      note: "An explicit solution in [4]³ of projection area 34 < 36."
+    - source: "arXiv:2603.23913, §8, third clause of the cuboid conjecture (false)"
+      lean: "CubeDismantling.cuboid_conjecture_false"
+      module: "Challenge"
+      status: "proved"
+      note: "C(3,3,6) has a solution, although 6 is even and different from 4."
+    - source: "Solutions for C(3,3,6), C(3,3,8), C(3,3,10)"
+      lean: "CubeDismantling.cuboid_even_solutions"
+      module: "Challenge"
+      status: "proved"
+      note: "Explicit solutions for three even k."
+
+acknowledgements: >-
+  Mathlib; J. Barát and I. M. Wanless for the problem and the data in their paper; Palomar's
+  starter template.

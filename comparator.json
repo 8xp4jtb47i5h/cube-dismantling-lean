@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CubeDismantling.s3_conjecture_false",
+    "CubeDismantling.s3_three_le_twenty",
+    "CubeDismantling.s3_four_counterexample",
+    "CubeDismantling.cuboid_conjecture_false",
+    "CubeDismantling.cuboid_even_solutions"
+  ],
+  "definition_names": [
+    "CubeDismantling.Cell",
+    "CubeDismantling.Near",
+    "CubeDismantling.Adj",
+    "CubeDismantling.degree",
+    "CubeDismantling.Move",
+    "CubeDismantling.Reachable",
+    "CubeDismantling.Independent",
+    "CubeDismantling.IsSolution",
+    "CubeDismantling.area"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
