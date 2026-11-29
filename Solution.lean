@@ -28,14 +28,14 @@ theorem s3_three_le_twenty : ∃ B : Finset (Cell 3 3 3), IsSolution 3 3 3 B ∧
 /-- The conjectured bound also fails for `n = 4`: a solution in `[4]^3` of projection area
 `34 < 4² + 6·4 − 4 = 36`. -/
 theorem s3_four_counterexample :
-    ∃ B : Finset (Cell 4 4 4), IsSolution 4 4 4 B ∧ area B < 4 ^ 2 + 6 * 4 - 4 :=
-  ⟨s3_4Base, s3_4_solution, by rw [s3_4_area]; norm_num⟩
+    ∃ B : Finset (Cell 4 4 4), IsSolution 4 4 4 B ∧ area B = 34 ∧ 34 < 4 ^ 2 + 6 * 4 - 4 :=
+  ⟨s3_4Base, s3_4_solution, s3_4_area, by norm_num⟩
 
 /-- The conjectured bound also fails for `n = 5`: a solution in `[5]^3` of projection area
 `46 < 5² + 6·5 − 4 = 51`. -/
 theorem s3_five_counterexample :
-    ∃ B : Finset (Cell 5 5 5), IsSolution 5 5 5 B ∧ area B < 5 ^ 2 + 6 * 5 - 4 :=
-  ⟨s3_5Base, s3_5_solution, by rw [s3_5_area]; norm_num⟩
+    ∃ B : Finset (Cell 5 5 5), IsSolution 5 5 5 B ∧ area B = 46 ∧ 46 < 5 ^ 2 + 6 * 5 - 4 :=
+  ⟨s3_5Base, s3_5_solution, s3_5_area, by norm_num⟩
 
 /-- The third part of the cuboid conjecture of arXiv:2603.23913, §8 ("there is a solution for
 `C(3,3,k)` if and only if `k` is odd or `k = 4`"), is false: `C(3,3,6)` has a solution. -/

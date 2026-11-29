@@ -18,8 +18,8 @@ This repository proves that the first conjecture and the `C(3,3,k)` clause of th
 
 - `CubeDismantling.s3_conjecture_false`: the bound `s₃(n) ≥ n² + 6n − 4` fails.
 - `CubeDismantling.s3_three_le_twenty`: a solution in `[3]³` of projection area `20 < 23`.
-- `CubeDismantling.s3_four_counterexample`: a solution in `[4]³` of projection area `34 < 36`.
-- `CubeDismantling.s3_five_counterexample`: a solution in `[5]³` of projection area `46 < 51`.
+- `CubeDismantling.s3_four_counterexample`: a solution in `[4]³` of projection area exactly `34` (and `34 < 36`).
+- `CubeDismantling.s3_five_counterexample`: a solution in `[5]³` of projection area exactly `46` (and `46 < 51`).
 - `CubeDismantling.cuboid_conjecture_false`: `C(3,3,6)` has a solution.
 - `CubeDismantling.cuboid_even_solutions`: so do `C(3,3,8)` and `C(3,3,10)`.
 

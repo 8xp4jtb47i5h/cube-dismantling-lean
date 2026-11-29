@@ -27,6 +27,17 @@ classification:
   msc2020: ["05B30", "05C69", "60K35"]
 
 sources:
+  - title: "Counterexamples to two cube dismantling conjectures of Barát and Wanless"
+    authors:
+      - "Alexander Wilms"
+    type: "original-proof"
+    location: "README.md of this repository (the explicit solutions)"
+    relationship: "other"
+    note: >-
+      The solutions were found for this formalization, by exhaustive enumeration of [3]³ and
+      randomized dismantling for the other boxes. We know of no earlier presentation of them.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
   - title: "A cube dismantling problem related to bootstrap percolation"
     authors:
       - "János Barát"
@@ -34,12 +45,13 @@ sources:
     id: "arXiv:2603.23913"
     type: "preprint"
     location: "https://arxiv.org/abs/2603.23913"
-    relationship: "formalizes"
+    relationship: "background"
     note: >-
       Source of the definitions (dismantling, move, solution, projection area s₃(n), cuboids
-      C(k,l,m)) and of both conjectures: s₃(n) ≥ n² + 6n − 4 (attributed there to Barát, Korondi
-      and Varga, 2011) and "there is a solution for C(3,3,k) if and only if k is odd or k = 4".
-      The Lean statements and definitions are our own, written from the paper's text for d = 3.
+      C(k,l,m)) and of both conjectures, which the solutions refute: s₃(n) ≥ n² + 6n − 4
+      (attributed there to Barát, Korondi and Varga, 2011) and "there is a solution for C(3,3,k)
+      if and only if k is odd or k = 4". The Lean statements and definitions are our own, written
+      from the paper's text for d = 3.
     license: "unknown"
     author_endorsement: "not-contacted"
 
@@ -114,12 +126,12 @@ alignment:
       lean: "CubeDismantling.s3_four_counterexample"
       module: "Challenge"
       status: "proved"
-      note: "An explicit solution in [4]³ of projection area 34 < 36."
+      note: "An explicit solution in [4]³ of projection area exactly 34, and 34 < 36."
     - source: "The bound also fails for n = 5"
       lean: "CubeDismantling.s3_five_counterexample"
       module: "Challenge"
       status: "proved"
-      note: "An explicit solution in [5]³ of projection area 46 < 51."
+      note: "An explicit solution in [5]³ of projection area exactly 46, and 46 < 51."
     - source: "arXiv:2603.23913, §8, third clause of the cuboid conjecture (false)"
       lean: "CubeDismantling.cuboid_conjecture_false"
       module: "Challenge"
