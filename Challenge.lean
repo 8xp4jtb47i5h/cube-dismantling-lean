@@ -83,6 +83,12 @@ theorem s3_four_counterexample :
     ∃ B : Finset (Cell 4 4 4), IsSolution 4 4 4 B ∧ area B < 4 ^ 2 + 6 * 4 - 4 := by
   sorry
 
+/-- The conjectured bound also fails for `n = 5`: a solution in `[5]^3` of projection area
+`46 < 5² + 6·5 − 4 = 51`. -/
+theorem s3_five_counterexample :
+    ∃ B : Finset (Cell 5 5 5), IsSolution 5 5 5 B ∧ area B < 5 ^ 2 + 6 * 5 - 4 := by
+  sorry
+
 /-- The third part of the cuboid conjecture of arXiv:2603.23913, §8 ("there is a solution for
 `C(3,3,k)` if and only if `k` is odd or `k = 4`"), is false: `C(3,3,6)` has a solution. -/
 theorem cuboid_conjecture_false :

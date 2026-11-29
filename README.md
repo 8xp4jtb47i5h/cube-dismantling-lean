@@ -19,6 +19,7 @@ This repository proves that the first conjecture and the `C(3,3,k)` clause of th
 - `CubeDismantling.s3_conjecture_false`: the bound `s₃(n) ≥ n² + 6n − 4` fails.
 - `CubeDismantling.s3_three_le_twenty`: a solution in `[3]³` of projection area `20 < 23`.
 - `CubeDismantling.s3_four_counterexample`: a solution in `[4]³` of projection area `34 < 36`.
+- `CubeDismantling.s3_five_counterexample`: a solution in `[5]³` of projection area `46 < 51`.
 - `CubeDismantling.cuboid_conjecture_false`: `C(3,3,6)` has a solution.
 - `CubeDismantling.cuboid_even_solutions`: so do `C(3,3,8)` and `C(3,3,10)`.
 
@@ -28,6 +29,7 @@ Coordinates are 0-based `(x,y,z)`.
 
 - `[3]³`, area 7+7+6 = 20: (0,0,2) (0,2,0) (0,2,2) (1,0,1) (1,1,0) (1,1,2) (2,0,0) (2,2,0) (2,2,2)
 - `[4]³`, area 34: (0,0,1) (0,2,0) (0,2,3) (0,3,1) (1,0,0) (1,3,0) (1,3,2) (2,1,0) (2,1,2) (2,2,1) (2,2,3) (3,0,0) (3,0,3) (3,2,0) (3,3,1) (3,3,3)
+- `[5]³`, area 46: (0,0,2) (0,1,0) (0,2,2) (0,2,4) (0,4,2) (1,1,1) (1,1,3) (1,3,3) (1,4,4) (2,0,0) (2,0,2) (2,0,4) (2,2,0) (2,2,2) (2,2,4) (2,4,0) (2,4,3) (3,1,1) (3,3,1) (3,3,3) (4,0,2) (4,2,0) (4,2,2) (4,2,4) (4,4,3)
 - `C(3,3,6)`: (0,0,1) (0,0,5) (0,1,2) (0,1,4) (0,2,0) (0,2,3) (0,2,5) (1,0,0) (1,0,3) (1,2,2) (2,0,1) (2,1,0) (2,1,2) (2,1,4) (2,2,5)
 - `C(3,3,8)`: (0,0,0) (0,0,2) (0,0,7) (0,1,1) (0,1,4) (0,1,6) (0,2,7) (1,0,4) (1,1,0) (1,1,5) (1,2,1) (1,2,3) (1,2,6) (2,0,3) (2,0,5) (2,1,2) (2,2,0) (2,2,5) (2,2,7)
 - `C(3,3,10)`: (0,0,0) (0,0,4) (0,1,2) (0,1,6) (0,1,8) (0,2,5) (0,2,7) (0,2,9) (1,0,1) (1,0,3) (1,0,6) (1,0,8) (1,1,0) (1,1,9) (1,2,1) (1,2,3) (2,0,4) (2,0,7) (2,0,9) (2,1,2) (2,1,5) (2,2,0) (2,2,4)
@@ -36,6 +38,9 @@ The witnesses were found by exhaustive enumeration (`[3]³`) and by randomized d
 consistency check of the definitions, an independent enumeration of `[3]³` finds exactly 116
 solutions, 12 of them perfect, as in the paper's Table 1. Their projection areas are 20, 21, 23,
 25 and 27, so `s₃(3) = 20`; that lower bound is computed, not formalized.
+
+For `n = 6` and `n = 7` the best areas found by randomized search were 70 and 98, above the
+conjectured bounds 68 and 87.
 
 Randomized searches found no solutions for the open boxes `C(2,2,k)` with `6 ≤ k ≤ 12`,
 `C(2,3,k)` with `k ∈ {7,8,9,10,12}` or `C(3,3,k)` with `k ∈ {11,12,13,14,16}`. This is not
