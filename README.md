@@ -1,4 +1,4 @@
-# Two cube dismantling conjectures are false, in Lean 4
+# Cube dismantling conjectures of Barát and Wanless are false, in Lean 4
 
 J. Barát and I. M. Wanless, [*A cube dismantling problem related to bootstrap
 percolation*](https://arxiv.org/abs/2603.23913) (arXiv:2603.23913), study the following process
@@ -14,7 +14,8 @@ The paper states two conjectures:
 - **§8**: there is a solution for `C(2,2,k)` iff `k = 5`, for `C(2,3,k)` iff `k = 6`, and for
   `C(3,3,k)` iff `k` is odd or `k = 4`.
 
-This repository proves that the first conjecture and the `C(3,3,k)` clause of the second are false:
+This repository proves that the first conjecture and the `C(3,3,k)` and `C(2,3,k)` clauses of the
+second are false:
 
 - `CubeDismantling.s3_conjecture_false`: the bound `s₃(n) ≥ n² + 6n − 4` fails.
 - `CubeDismantling.s3_three_le_twenty`: a solution in `[3]³` of projection area `20 < 23`.
@@ -22,6 +23,8 @@ This repository proves that the first conjecture and the `C(3,3,k)` clause of th
 - `CubeDismantling.s3_five_counterexample`: a solution in `[5]³` of projection area exactly `46` (and `46 < 51`).
 - `CubeDismantling.cuboid_conjecture_false`: `C(3,3,6)` has a solution.
 - `CubeDismantling.cuboid_even_solutions`: so do `C(3,3,8)` and `C(3,3,10)`.
+- `CubeDismantling.cuboid_two_three_conjecture_false`: `C(2,3,9)` has a solution.
+- `CubeDismantling.cuboid_two_three_nine`: the explicit solution of `C(2,3,9)`.
 
 ## The witnesses
 
@@ -32,6 +35,7 @@ Coordinates are 0-based `(x,y,z)`.
 - `[5]³`, area 46: (0,0,2) (0,1,0) (0,2,2) (0,2,4) (0,4,2) (1,1,1) (1,1,3) (1,3,3) (1,4,4) (2,0,0) (2,0,2) (2,0,4) (2,2,0) (2,2,2) (2,2,4) (2,4,0) (2,4,3) (3,1,1) (3,3,1) (3,3,3) (4,0,2) (4,2,0) (4,2,2) (4,2,4) (4,4,3)
 - `C(3,3,6)`: (0,0,1) (0,0,5) (0,1,2) (0,1,4) (0,2,0) (0,2,3) (0,2,5) (1,0,0) (1,0,3) (1,2,2) (2,0,1) (2,1,0) (2,1,2) (2,1,4) (2,2,5)
 - `C(3,3,8)`: (0,0,0) (0,0,2) (0,0,7) (0,1,1) (0,1,4) (0,1,6) (0,2,7) (1,0,4) (1,1,0) (1,1,5) (1,2,1) (1,2,3) (1,2,6) (2,0,3) (2,0,5) (2,1,2) (2,2,0) (2,2,5) (2,2,7)
+- `C(2,3,9)`: (0,0,0) (0,0,2) (0,0,6) (0,0,8) (0,1,3) (0,1,5) (0,2,0) (0,2,2) (0,2,4) (0,2,6) (0,2,8) (1,0,1) (1,0,3) (1,0,5) (1,1,0) (1,1,8) (1,2,7)
 - `C(3,3,10)`: (0,0,0) (0,0,4) (0,1,2) (0,1,6) (0,1,8) (0,2,5) (0,2,7) (0,2,9) (1,0,1) (1,0,3) (1,0,6) (1,0,8) (1,1,0) (1,1,9) (1,2,1) (1,2,3) (2,0,4) (2,0,7) (2,0,9) (2,1,2) (2,1,5) (2,2,0) (2,2,4)
 
 The witnesses were found by exhaustive enumeration (`[3]³`) and by randomized dismantling. As a
@@ -42,9 +46,19 @@ solutions, 12 of them perfect, as in the paper's Table 1. Their projection areas
 For `n = 6` and `n = 7` the best areas found by randomized search were 70 and 98, above the
 conjectured bounds 68 and 87.
 
-Randomized searches found no solutions for the open boxes `C(2,2,k)` with `6 ≤ k ≤ 12`,
-`C(2,3,k)` with `k ∈ {7,8,9,10,12}` or `C(3,3,k)` with `k ∈ {11,12,13,14,16}`. This is not
-evidence of non-existence for the larger boxes: even `C(3,3,10)` needed many runs.
+`C(2,3,9)` and the computed non-existence results below come from an exhaustive enumeration.
+By the paper's Theorem `t:notcontain` (stated there to generalise to cuboids), an independent
+set `S` is a solution if and only if the greedy build-up from `S` ends at the full cuboid. So it
+suffices to enumerate all independent sets of size `(ab+bc+ca)/3`, layer by layer, and run the
+greedy build-up on each. This reproduces the known cases (4 solutions in `C(2,2,5)`, 32 in
+`C(2,3,6)`, 608 in `C(3,3,4)`) and finds:
+
+- `C(2,3,9)`: 48 solutions among 88,059,310 independent sets of size 17;
+- `C(2,2,8)`, `C(2,2,11)`, `C(2,2,14)`: no solution (7,086, 460,520 and 30,510,690 independent
+  sets of sizes 12, 16, 20), consistent with the `C(2,2,k)` clause.
+
+These non-existence results are computed, not formalized. Only `k ≡ 2 (mod 3)` is possible for
+`C(2,2,k)` and only `k ≡ 0 (mod 3)` for `C(2,3,k)`, by the size condition.
 
 ## The proof
 

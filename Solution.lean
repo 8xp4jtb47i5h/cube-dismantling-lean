@@ -54,4 +54,15 @@ theorem cuboid_even_solutions :
     (∃ B : Finset (Cell 3 3 10), IsSolution 3 3 10 B) :=
   ⟨⟨_, c336_solution⟩, ⟨_, c338_solution⟩, ⟨_, c3310_solution⟩⟩
 
+/-- The second part of the cuboid conjecture of arXiv:2603.23913, §8 ("there is a solution for
+`C(2,3,k)` if and only if `k = 6`"), is false: `C(2,3,9)` has a solution. -/
+theorem cuboid_two_three_conjecture_false :
+    ¬ ∀ k : ℕ, ((∃ B : Finset (Cell 2 3 k), IsSolution 2 3 k B) ↔ k = 6) := by
+  intro h
+  exact absurd ((h 9).1 ⟨c239Base, c239_solution⟩) (by decide)
+
+/-- The cuboid `C(2,3,9)` has a solution. -/
+theorem cuboid_two_three_nine : ∃ B : Finset (Cell 2 3 9), IsSolution 2 3 9 B :=
+  ⟨_, c239_solution⟩
+
 end CubeDismantling

@@ -7,7 +7,9 @@
     "CubeDismantling.s3_four_counterexample",
     "CubeDismantling.s3_five_counterexample",
     "CubeDismantling.cuboid_conjecture_false",
-    "CubeDismantling.cuboid_even_solutions"
+    "CubeDismantling.cuboid_even_solutions",
+    "CubeDismantling.cuboid_two_three_conjecture_false",
+    "CubeDismantling.cuboid_two_three_nine"
   ],
   "definition_names": [
     "CubeDismantling.Cell",

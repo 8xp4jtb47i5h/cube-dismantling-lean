@@ -242,4 +242,34 @@ theorem s3_5_solution : IsSolution 5 5 5 s3_5Base :=
   ⟨reachable_of_replay _ s3_5_replay, s3_5_independent, s3_5_card⟩
 
 
+/-- Base position `c239` in `C(2,3,9)`. -/
+def c239Base : Finset (Cell 2 3 9) :=
+  ([(0, 0, 0), (0, 0, 2), (0, 0, 6), (0, 0, 8), (0, 1, 3), (0, 1, 5), (0, 2, 0), (0, 2, 2),
+    (0, 2, 4), (0, 2, 6), (0, 2, 8), (1, 0, 1), (1, 0, 3), (1, 0, 5), (1, 1, 0), (1, 1, 8),
+    (1, 2, 7)] : List (Cell 2 3 9)).toFinset
+
+/-- A dismantling of `C(2,3,9)` down to `c239Base`. -/
+def c239Moves : List (Cell 2 3 9) :=
+  [(1, 2, 0), (1, 2, 1), (1, 2, 2), (1, 2, 3), (1, 2, 4), (1, 2, 5), (1, 0, 8), (1, 0, 7),
+    (1, 0, 6), (1, 2, 6), (1, 1, 6), (0, 0, 7), (1, 1, 7), (1, 1, 5), (1, 1, 4), (1, 1, 3),
+    (1, 1, 2), (1, 1, 1), (1, 0, 4), (0, 2, 1), (0, 1, 7), (0, 1, 1), (0, 0, 4), (1, 2, 8),
+    (1, 0, 2), (1, 0, 0), (0, 2, 7), (0, 2, 5), (0, 2, 3), (0, 1, 8), (0, 1, 6), (0, 1, 4),
+    (0, 1, 2), (0, 1, 0), (0, 0, 5), (0, 0, 3), (0, 0, 1)]
+
+theorem c239_replay : replay Finset.univ c239Moves = some c239Base := by
+  decide +kernel
+
+theorem c239_independent : Independent c239Base := by
+  unfold Independent; decide +kernel
+
+theorem c239_card : 3 * c239Base.card = 2 * 3 + 3 * 9 + 9 * 2 := by
+  decide +kernel
+
+theorem c239_area : area c239Base = 36 := by
+  decide +kernel
+
+theorem c239_solution : IsSolution 2 3 9 c239Base :=
+  ⟨reachable_of_replay _ c239_replay, c239_independent, c239_card⟩
+
+
 end CubeDismantling
