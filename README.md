@@ -25,6 +25,7 @@ second are false:
 - `CubeDismantling.cuboid_even_solutions`: so do `C(3,3,8)` and `C(3,3,10)`.
 - `CubeDismantling.cuboid_two_three_conjecture_false`: `C(2,3,9)` has a solution.
 - `CubeDismantling.cuboid_two_three_nine`: the explicit solution of `C(2,3,9)`.
+- `CubeDismantling.cuboid_two_three_family`: `C(2,3,k)` has a solution for `k = 9, 12, 15, 18, 21`.
 
 ## The witnesses
 
@@ -47,7 +48,7 @@ For `n = 6` and `n = 7` the best areas found by randomized search were 70 and 98
 conjectured bounds 68 and 87.
 
 `C(2,3,9)` and the computed non-existence results below come from an exhaustive enumeration.
-By the paper's Theorem `t:notcontain` (stated there to generalise to cuboids), an independent
+By the paper's Theorem `t:notcontain` (stated there to generalise to cuboids; enumerator: `search/indep128.cpp`), an independent
 set `S` is a solution if and only if the greedy build-up from `S` ends at the full cuboid. So it
 suffices to enumerate all independent sets of size `(ab+bc+ca)/3`, layer by layer, and run the
 greedy build-up on each. This reproduces the known cases (4 solutions in `C(2,2,5)`, 32 in
@@ -57,7 +58,36 @@ greedy build-up on each. This reproduces the known cases (4 solutions in `C(2,2,
 - `C(2,2,8)`, `C(2,2,11)`, `C(2,2,14)`: no solution (7,086, 460,520 and 30,510,690 independent
   sets of sizes 12, 16, 20), consistent with the `C(2,2,k)` clause.
 
-These non-existence results are computed, not formalized. Only `k ≡ 2 (mod 3)` is possible for
+These non-existence results are computed, not formalized.
+
+## Complete answer for `C(2,2,k)` and `C(2,3,k)` (computed, not formalized)
+
+**Lemma.** A set `S` of cubes is reachable from the full cuboid by dismantling if and only if the
+edges between removed cubes (`R`, the complement of `S`) can be oriented without directed cycles
+so that every `v ∈ R` has exactly `3 − |N(v) ∩ S|` out-neighbours. (If `S` is moreover
+independent, it then has the extremal size, since every edge is destroyed exactly once, at the
+earlier removal of its endpoints.)
+
+*Proof.* Given a dismantling, orient each edge between removed cubes from the one removed first.
+At the removal of `v` its present neighbours are its neighbours in `S` together with its
+neighbours removed later, and there are exactly 3. Conversely, removing `R` in any linear
+extension of such an orientation makes every move legal, by the same count. ∎
+
+For a cuboid with a fixed `a × b` cross-section, every condition of the lemma is local between
+adjacent layers except acyclicity. Acyclicity can be tracked by the reachability relation among
+the current layer's cells through the part already processed. This gives a finite automaton over
+layers, and once the set of reachable states repeats, the answer is known for every `k`.
+The program `search/layers.cpp` (build: `g++ -O3 -std=c++20 -o layers layers.cpp`; run: `./layers 2 2` and `./layers 2 3`) finds:
+
+- **`C(2,2,k)` has a solution if and only if `k ∈ {2, 5}`**; no valid prefix of 7 layers exists.
+  So the `C(2,2,k)` clause of the conjecture holds for every `k ≥ 3`.
+- **`C(2,3,k)` has a solution if and only if `k ≡ 0 (mod 3)` and `k ≥ 6`**; the reachable state
+  sets after 12 layers equal those after 6, and the state graph contains pumpable cycles of
+  length 6.
+
+Cross-checks: the automaton agrees with every exhaustive enumeration above (`C(2,2,2)`,
+`C(2,2,5)`, `C(2,3,6)`, `C(2,3,9)` solvable; `C(2,2,8)`, `C(2,2,11)`, `C(2,2,14)` not), and its
+witnesses for `k = 12, 15, 18, 21` were replayed by independent code and are formalized here. Only `k ≡ 2 (mod 3)` is possible for
 `C(2,2,k)` and only `k ≡ 0 (mod 3)` for `C(2,3,k)`, by the size condition.
 
 ## The proof

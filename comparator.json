@@ -9,7 +9,8 @@
     "CubeDismantling.cuboid_conjecture_false",
     "CubeDismantling.cuboid_even_solutions",
     "CubeDismantling.cuboid_two_three_conjecture_false",
-    "CubeDismantling.cuboid_two_three_nine"
+    "CubeDismantling.cuboid_two_three_nine",
+    "CubeDismantling.cuboid_two_three_family"
   ],
   "definition_names": [
     "CubeDismantling.Cell",

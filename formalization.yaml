@@ -13,7 +13,7 @@ project:
     k is odd or k = 4. All three are false. We
     give explicit solutions in [3]³ of projection area 20 < 23, in [4]³ of area 34 < 36 and in [5]³
     of area 46 < 51, and
-    explicit solutions of C(3,3,6), C(3,3,8), C(3,3,10) and C(2,3,9). Each solution is certified in Lean by
+    explicit solutions of C(3,3,6), C(3,3,8), C(3,3,10) and of C(2,3,k) for k = 9, 12, 15, 18, 21. Each solution is certified in Lean by
     replaying an explicit dismantling from the full cuboid.
   authors:
     - name: "Alexander Wilms"
@@ -153,6 +153,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "An explicit solution, found by exhaustive enumeration (48 solutions exist)."
+    - source: "Solutions for C(2,3,k), k = 9, 12, 15, 18, 21"
+      lean: "CubeDismantling.cuboid_two_three_family"
+      module: "Challenge"
+      status: "proved"
+      note: "Explicit solutions; a computed layer-automaton argument (README) shows C(2,3,k) is solvable exactly for k ≡ 0 (mod 3), k ≥ 6."
 
 acknowledgements: >-
   Mathlib; J. Barát and I. M. Wanless for the problem and the data in their paper; Palomar's

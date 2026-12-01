@@ -112,4 +112,14 @@ theorem cuboid_two_three_conjecture_false :
 theorem cuboid_two_three_nine : ∃ B : Finset (Cell 2 3 9), IsSolution 2 3 9 B := by
   sorry
 
+/-- `C(2,3,k)` has a solution for `k = 9, 12, 15, 18, 21`: the `C(2,3,k)` clause of the cuboid
+conjecture fails for every one of these `k`. -/
+theorem cuboid_two_three_family :
+    (∃ B : Finset (Cell 2 3 9), IsSolution 2 3 9 B) ∧
+    (∃ B : Finset (Cell 2 3 12), IsSolution 2 3 12 B) ∧
+    (∃ B : Finset (Cell 2 3 15), IsSolution 2 3 15 B) ∧
+    (∃ B : Finset (Cell 2 3 18), IsSolution 2 3 18 B) ∧
+    (∃ B : Finset (Cell 2 3 21), IsSolution 2 3 21 B) := by
+  sorry
+
 end CubeDismantling
