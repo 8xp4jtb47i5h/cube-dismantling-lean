@@ -60,7 +60,7 @@ greedy build-up on each. This reproduces the known cases (4 solutions in `C(2,2,
 
 These non-existence results are computed, not formalized.
 
-## Complete answer for `C(2,2,k)` and `C(2,3,k)` (computed, not formalized)
+## Complete answer for `C(2,2,k)`, `C(2,3,k)` and `C(3,3,k)` (computed, not formalized)
 
 **Lemma.** A set `S` of cubes is reachable from the full cuboid by dismantling if and only if the
 edges between removed cubes (`R`, the complement of `S`) can be oriented without directed cycles
@@ -84,8 +84,17 @@ The program `search/layers.cpp` (build: `g++ -O3 -std=c++20 -o layers layers.cpp
 - **`C(2,3,k)` has a solution if and only if `k ≡ 0 (mod 3)` and `k ≥ 6`**; the reachable state
   sets after 12 layers equal those after 6, and the state graph contains pumpable cycles of
   length 6.
+- **`C(3,3,k)` has a solution if and only if `k ≠ 2`** (`search/layers9.cpp`, which handles
+  `a·b ≤ 9` with 128-bit state keys and uses that each finished cell's vertical edge is forced by
+  its count; it reproduces the two answers above). The reachable state sets are equal after 11 and
+  12 layers, and every `k ≤ 11` except 2 is accepted. So the `C(3,3,k)` clause fails exactly at
+  the even `k ≥ 6`.
 
-Cross-checks: the automaton agrees with every exhaustive enumeration above (`C(2,2,2)`,
+Together, the three clauses of the conjecture are settled: the first is true for `k ≥ 3`, the
+second and third fail for infinitely many `k`.
+
+Cross-checks: the automaton agrees with every exhaustive enumeration above and with
+`C(3,3,1)` (1 solution), `C(3,3,2)` (none), `C(3,3,3)` (116, the paper's count) and `C(3,3,4)` (608) (`C(2,2,2)`,
 `C(2,2,5)`, `C(2,3,6)`, `C(2,3,9)` solvable; `C(2,2,8)`, `C(2,2,11)`, `C(2,2,14)` not), and its
 witnesses for `k = 12, 15, 18, 21` were replayed by independent code and are formalized here. Only `k ≡ 2 (mod 3)` is possible for
 `C(2,2,k)` and only `k ≡ 0 (mod 3)` for `C(2,3,k)`, by the size condition.
