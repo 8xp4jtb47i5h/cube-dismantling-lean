@@ -86,3 +86,8 @@ scripts/verify-comparator.sh
 ```
 
 Toolchain: Lean `v4.35.0-rc2`, Mathlib `v4.35.0-rc2`.
+
+## Palomar
+
+This project is prepared for the [Palomar registry](https://palomar-registry.org/); submissions go
+through https://submit.palomar-registry.org/.
