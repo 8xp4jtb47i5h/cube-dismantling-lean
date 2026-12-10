@@ -60,9 +60,12 @@ related_formalizations: []
 
 status:
   scope: >-
-    Complete: the negations of the projection-area conjecture and of the C(3,3,k) clause of the
-    cuboid conjecture are proved, together with the explicit witnesses, with no sorry and only
-    the standard axioms.
+    Complete: the negations of the projection-area conjecture and of the C(2,3,k) and C(3,3,k)
+    clauses of the cuboid conjecture are proved, together with the explicit witnesses (solutions
+    in [3]³, [4]³ and [5]³ below the conjectured area; solutions of C(3,3,6), C(3,3,8), C(3,3,10);
+    solutions of C(2,3,k) for k = 9, 12, 15, 18, 21), with no sorry and only the standard axioms.
+    The computed complete answers for C(2,3,k) and C(3,3,k) described in the README are not
+    formalized.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -96,9 +99,11 @@ fidelity:
     The definitions are specialised to dimension d = 3. The extremal size (ab+bc+ca)/3 of a
     solution is stated without division as 3·|B| = ab + bc + ca (for the cube [n]³ this is
     |B| = n²). The conjecture on s₃(n), the minimum over solutions, is stated equivalently as a
-    lower bound for the projection area of every solution. Only the third clause of the cuboid
-    conjecture (about C(3,3,k)) is refuted; its negation is proved on its own, which is stronger
-    than refuting the conjunction of all three clauses.
+    lower bound for the projection area of every solution. Two clauses of the cuboid conjecture
+    are refuted, the one about C(2,3,k) (solutions exist for k = 9, 12, 15, 18, 21, not only k = 6)
+    and the one about C(3,3,k) (solutions exist for k = 6, 8, 10); each negation is proved on its
+    own, which is stronger than refuting the conjunction of all three clauses. The clause about
+    C(2,2,k) is not addressed.
 
 review:
   status: "self-assessed"
