@@ -35,8 +35,11 @@ sources:
     location: "README.md of this repository (the explicit solutions)"
     relationship: "other"
     note: >-
-      The solutions were found for this formalization, by exhaustive enumeration of [3]³ and
-      randomized dismantling for the other boxes. We know of no earlier presentation of them.
+      The solutions were found for this formalization by four searches: exhaustive enumeration of [3]³ (the area-20 solution);
+      randomized dismantling for [4]³, [5]³ and C(3,3,6), C(3,3,8), C(3,3,10); exhaustive enumeration
+      of independent sets with greedy build-up for C(2,3,9) (search/indep128.cpp); and the layer
+      automaton (search/layers.cpp) for C(2,3,k), k = 12, 15, 18, 21. We know of no earlier presentation of
+      them.
     license: "Apache-2.0"
     author_endorsement: "participated"
   - title: "A cube dismantling problem related to bootstrap percolation"
@@ -77,8 +80,11 @@ automation:
       framework: "Claude Code"
       tool_setup: >-
         AI agent working in a local shell with Lean 4, Lake, Mathlib, C++ and Python. Parallel
-        sub-agents screened conjectures extracted from recent arXiv papers; the witnesses were found
-        by exhaustive enumeration ([3]³) and randomized dismantling (other boxes), re-checked with
+        sub-agents screened conjectures extracted from recent arXiv papers; the Lean witnesses were found
+        by four searches: exhaustive enumeration of [3]³ (the area-20 solution);
+        randomized dismantling for [4]³, [5]³ and C(3,3,6), C(3,3,8), C(3,3,10); exhaustive enumeration
+        of independent sets with greedy build-up for C(2,3,9) (search/indep128.cpp); and the layer
+        automaton (search/layers.cpp) for C(2,3,k), k = 12, 15, 18, 21, each re-checked with
         the paper's greedy build-up criterion, and certified in Lean by replaying the dismantling
         with decide +kernel.
       cost:

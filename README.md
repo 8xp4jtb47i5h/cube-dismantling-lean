@@ -39,7 +39,11 @@ Coordinates are 0-based `(x,y,z)`.
 - `C(2,3,9)`: (0,0,0) (0,0,2) (0,0,6) (0,0,8) (0,1,3) (0,1,5) (0,2,0) (0,2,2) (0,2,4) (0,2,6) (0,2,8) (1,0,1) (1,0,3) (1,0,5) (1,1,0) (1,1,8) (1,2,7)
 - `C(3,3,10)`: (0,0,0) (0,0,4) (0,1,2) (0,1,6) (0,1,8) (0,2,5) (0,2,7) (0,2,9) (1,0,1) (1,0,3) (1,0,6) (1,0,8) (1,1,0) (1,1,9) (1,2,1) (1,2,3) (2,0,4) (2,0,7) (2,0,9) (2,1,2) (2,1,5) (2,2,0) (2,2,4)
 
-The witnesses were found by exhaustive enumeration (`[3]³`) and by randomized dismantling. As a
+The witnesses used in Lean come from four searches: exhaustive enumeration of `[3]³` (the
+area-20 solution); randomized dismantling (`[4]³`, `[5]³`, `C(3,3,6)`, `C(3,3,8)`, `C(3,3,10)`);
+exhaustive enumeration of independent sets with greedy build-up (`C(2,3,9)`, below); and the layer
+automaton (`C(2,3,k)` for `k = 12, 15, 18, 21`, below). The other searches below only reproduce or
+cross-check them. As a
 consistency check of the definitions, an independent enumeration of `[3]³` finds exactly 116
 solutions, 12 of them perfect, as in the paper's Table 1. Their projection areas are 20, 21, 23,
 25 and 27, so `s₃(3) = 20`; that lower bound is computed, not formalized.
